@@ -16,13 +16,18 @@
         {% block widget_content %}
             <p>{{ 'You are trying to delete company role' | trans }}: <b>{{ companyRoleTransfer.name }}</b></p>
             <p>{{ 'It will be deleted from everywhere' | trans }}</p>
-            <div>
-                <a href="{{ app.request.headers.get('referer') }}" class="btn btn-back">{{ 'Cancel' | trans }}</a>
+            <div class="row">
+                <div class="col-auto">
+                    <a href="{{ app.request.headers.get('referer') }}" class="col btn btn-back">{{ 'Cancel' | trans }}</a>
+                </div>
                 {{ form_start(deleteForm, {
+                    attr: {
+                        class: 'col-auto',
+                    },
                     'action': url(
                         '/company-role-gui/delete-company-role/delete',
                         {'id-company-role': companyRoleTransfer.idCompanyRole}
-                    )
+                    ),
                 }) }}
                 <button class="btn btn-danger safe-submit"> {{ 'Delete company role' | trans }} </button>
                 {{ form_end(deleteForm) }}

@@ -2,12 +2,20 @@
 
 {% set widget_title = 'Update role' | trans %}
 
+{% block head_title widget_title | trans %}
+
+{% block section_title widget_title | trans %}
+
 {% block action %}
     {{ backActionButton('/company-role-gui/list-company-role', 'Back to Roles' | trans) }}
 {% endblock %}
 
 {% block content %}
     {% embed '@Gui/Partials/widget.twig' %}
+        {% block widget_title -%}
+            <h5>{{ 'Update role details' | trans }}</h5>
+        {%- endblock %}
+
         {% block widget_content %}
             {% include '@CompanyRoleGui/_partials/company_role_form.twig' with {form: form} %}
         {% endblock %}
